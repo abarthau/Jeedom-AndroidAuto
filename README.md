@@ -87,16 +87,41 @@ le nombre d'éléments par écran (souvent 6 sur une grille).
 - **Android Studio** (Ladybug ou plus récent) : *File › Open* sur ce dossier, puis *Run*.
 - En ligne de commande avec Gradle 8.11 et JDK 17 : `gradle assembleDebug`.
 
-## Tester sans voiture
+## Faire apparaître l'app dans Android Auto
 
-1. Sur le téléphone, Android Auto › Paramètres : touchez 10 fois *Version* pour activer le mode
-   développeur, puis activez **Sources inconnues** (nécessaire pour une app non publiée sur le Play Store).
-2. Menu ⋮ › *Démarrer le serveur de l'unité principale*.
-3. Sur le PC, installez le **Desktop Head Unit** (SDK Manager › SDK Tools › *Android Auto Desktop Head Unit Emulator*), puis :
-   ```
-   adb forward tcp:5277 tcp:5277
-   desktop-head-unit
-   ```
+Android Auto n'affiche dans la voiture que les applications installées depuis une **source de
+confiance (Google Play)**. L'option développeur *Sources inconnues* ne s'applique **pas** aux
+applications basées sur la Car App Library comme celle-ci
+([doc Google](https://developer.android.com/training/cars/testing)). Un APK installé depuis le
+navigateur fonctionne donc sur le téléphone, mais **n'apparaît pas dans la voiture**.
+
+Solutions :
+
+1. **Installer l'APK via ADB en le déclarant installé par le Play Store** (contournement courant
+   chez les développeurs, non documenté par Google) :
+   - activez le *débogage USB* du téléphone (Paramètres › À propos › touchez 7 fois *Numéro de build*,
+     puis Options pour les développeurs › Débogage USB) ;
+   - installez les [platform-tools Android](https://developer.android.com/tools/releases/platform-tools)
+     sur le PC, branchez le téléphone, puis :
+     ```
+     adb uninstall fr.jeedomauto.app
+     adb install -i com.android.vending jeedom-auto.apk
+     ```
+   - à refaire à chaque mise à jour (`adb install -r -i com.android.vending jeedom-auto.apk`).
+2. **Google Play, piste de test interne** (solution officielle et durable) : compte développeur
+   Google Play (25 $ une fois), puis publication de l'app en *test interne* pour vous seul.
+   L'app s'installe et se met à jour depuis le Play Store et apparaît dans la voiture.
+3. **Sur le PC avec le Desktop Head Unit** (pour développer sans voiture) :
+   - dans Android Auto › Paramètres, touchez 10 fois *Version* pour activer le mode développeur ;
+   - menu ⋮ › *Démarrer le serveur de l'unité principale* ;
+   - installez le **Desktop Head Unit** (SDK Manager › SDK Tools ›
+     *Android Auto Desktop Head Unit Emulator*), puis :
+     ```
+     adb forward tcp:5277 tcp:5277
+     desktop-head-unit
+     ```
+
+Vérifiez aussi dans Android Auto › Paramètres › *Personnaliser le lanceur* que l'app n'est pas masquée.
 
 ## Structure
 
