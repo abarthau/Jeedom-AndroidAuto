@@ -1,8 +1,11 @@
 package fr.jeedomauto.app
 
 import android.app.Activity
+import android.graphics.Typeface
 import android.os.Bundle
+import android.text.InputType
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.TextView
 import fr.jeedomauto.app.data.JeedomClient
@@ -42,8 +45,23 @@ class MainActivity : Activity() {
         editObjects.setText(settings.objectIds)
         editFavorites.setText(settings.favoriteIds)
 
+        findViewById<CheckBox>(R.id.checkShowKey).setOnCheckedChangeListener { _, show ->
+            setApiKeyVisible(show)
+        }
+        setApiKeyVisible(false)
+
         findViewById<Button>(R.id.btnSave).setOnClickListener { save() }
         findViewById<Button>(R.id.btnTest).setOnClickListener { test() }
+    }
+
+    /** Affiche la clé en clair ou masquée, sans perdre la position du curseur. */
+    private fun setApiKeyVisible(visible: Boolean) {
+        val cursor = editApiKey.selectionEnd
+        val variation = if (visible) InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+        else InputType.TYPE_TEXT_VARIATION_PASSWORD
+        editApiKey.inputType = InputType.TYPE_CLASS_TEXT or variation
+        editApiKey.typeface = Typeface.MONOSPACE
+        editApiKey.setSelection(cursor.coerceIn(0, editApiKey.text.length))
     }
 
     private fun save() {

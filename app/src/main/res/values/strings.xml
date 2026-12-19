@@ -6,6 +6,7 @@
     <string name="help_apikey">Dans Jeedom (compte administrateur) : Réglages › Système › Configuration › onglet API. Copiez la clé API générale en haut de l\'onglet (pas une clé de plugin). Dans ce même onglet, mettez l\'accès JsonRPC sur « Activé », puis Sauvegarder. Utilisez une URL HTTPS : cette clé donne un accès complet à votre Jeedom.</string>
     <string name="label_objects">Objets à afficher (IDs séparés par des virgules, vide = tous les objets visibles)</string>
     <string name="label_favorites">Commandes favorites (IDs séparés par des virgules)</string>
+    <string name="show_apikey">Afficher la clé</string>
     <string name="btn_test">Tester la connexion</string>
     <string name="btn_save">Enregistrer</string>
 </resources>
