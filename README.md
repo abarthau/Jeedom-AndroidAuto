@@ -29,12 +29,51 @@ Chaque écran se rafraîchit à l'affichage et via le bouton ⟳.
 
 ## Configuration (sur le téléphone)
 
-1. Dans Jeedom : **Réglages › Système › Configuration › API**, copiez la clé API et vérifiez que
-   l'accès API JSON-RPC est activé.
-2. Ouvrez *Jeedom Auto* sur le téléphone, saisissez l'URL (de préférence l'URL **externe HTTPS**,
-   car le téléphone n'est pas sur votre Wi-Fi dans la voiture) et la clé API.
-3. **Tester la connexion** liste les objets et commandes avec leurs IDs.
-4. Facultatif : renseignez les IDs d'objets à afficher et les IDs des commandes favorites, puis
+### 1. Récupérer la clé API dans Jeedom
+
+1. Connectez-vous à Jeedom avec un compte **administrateur** (depuis un ordinateur, c'est plus confortable).
+2. Ouvrez le menu **Réglages › Système › Configuration**.
+3. Cliquez sur l'onglet **API**.
+4. En haut de l'onglet se trouve la **clé API générale** du core (une longue suite de lettres et de
+   chiffres). Cliquez dans le champ, sélectionnez tout et copiez-la.
+   - Ne la confondez pas avec la clé « professionnels » (gestion de parc, souvent vide) ni avec
+     les clés des plugins listées plus bas.
+5. Dans le même onglet, réglez l'accès **JsonRPC** (c'est l'API qu'utilise l'application) :
+
+   | Valeur | Fonctionne dans la voiture ? |
+   |---|---|
+   | **Désactivée** | Non : l'API est fermée |
+   | **Localhost** | Non : seule la box Jeedom elle-même peut l'appeler |
+   | **IP blanche** | Seulement depuis les IPs listées dans l'onglet *Sécurité* ; en 4G l'IP du téléphone change, donc en pratique non |
+   | **Activé** | **Oui** : nécessaire pour l'usage en voiture |
+
+6. Cliquez sur **Sauvegarder** (en haut à droite) si vous avez changé un réglage.
+
+Pour transférer la clé sur le téléphone sans la recopier à la main, envoyez-la-vous dans une note
+ou un message privé, collez-la dans l'application, puis supprimez ce message.
+
+> **Sécurité.** La clé générale donne un accès complet à votre Jeedom : ne la partagez jamais et ne
+> la publiez pas (capture d'écran, issue GitHub…). Avec l'accès JsonRPC sur *Activé*, utilisez une
+> URL **HTTPS** (accès DNS Jeedom ou reverse proxy) pour que la clé ne circule pas en clair sur
+> Internet. En cas de fuite, régénérez la clé dans ce même onglet puis saisissez la nouvelle dans
+> l'application. La documentation Jeedom recommande d'éviter la clé générale « autant que possible » ;
+> elle reste pour l'instant nécessaire, car l'application lit tous les objets via les méthodes du core.
+
+Référence : [documentation Jeedom, onglet API](https://github.com/jeedom/core/blob/master/docs/fr_FR/administration.md#onglet-api).
+
+### 2. Saisir les réglages dans l'application
+
+1. Ouvrez *Jeedom Auto* sur le téléphone.
+2. **URL de Jeedom** : de préférence l'URL **externe HTTPS** (ex. `https://xxxx.eu.jeedom.link`),
+   car dans la voiture le téléphone n'est pas sur votre Wi-Fi. Une adresse locale
+   (`http://192.168.x.x`) ne marchera qu'à la maison.
+3. **Clé API** : collez la clé générale copiée à l'étape 1.
+4. Touchez **Tester la connexion** : en cas de succès, l'application affiche la version de Jeedom et
+   la liste des objets et commandes avec leurs IDs.
+   - Erreur parlant de clé API ou d'autorisation : mauvaise clé, ou accès JsonRPC pas sur *Activé*.
+   - `Réponse invalide de Jeedom` : l'URL ne pointe pas vers Jeedom (vérifiez-la dans un navigateur).
+   - Délai dépassé : Jeedom n'est pas joignable depuis ce réseau (essayez l'URL externe).
+5. Facultatif : renseignez les IDs d'objets à afficher et les IDs des commandes favorites, puis
    **Enregistrer**.
 
 Limites actuelles : seules les commandes action sans paramètre (`subType = other`) sont exécutables ;
