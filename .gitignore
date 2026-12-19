@@ -12,3 +12,7 @@
 *.aab
 *.jks
 *.keystore
+
+# Clé de signature (privée, jamais dans le dépôt)
+signing/
+*.p12
