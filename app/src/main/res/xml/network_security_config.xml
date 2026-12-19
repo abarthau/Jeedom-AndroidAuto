@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Autorise HTTP en clair : une box Jeedom locale (http://192.168.x.x) n'a souvent pas de HTTPS.
+     Préférez une URL HTTPS (Jeedom Market / DNS) pour un accès depuis la voiture hors du réseau local. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

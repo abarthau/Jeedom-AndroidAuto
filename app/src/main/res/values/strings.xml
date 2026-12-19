@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jeedom Auto</string>
+    <string name="label_url">URL de Jeedom (ex. https://monjeedom.fr ou http://192.168.1.10)</string>
+    <string name="label_apikey">Clé API Jeedom (Réglages › Système › Configuration › API)</string>
+    <string name="label_objects">Objets à afficher (IDs séparés par des virgules, vide = tous les objets visibles)</string>
+    <string name="label_favorites">Commandes favorites (IDs séparés par des virgules)</string>
+    <string name="btn_test">Tester la connexion</string>
+    <string name="btn_save">Enregistrer</string>
+</resources>
