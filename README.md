@@ -5,6 +5,12 @@ Application Android compatible **Android Auto** pour piloter et consulter votre 
 
 > Projet communautaire, non affilié à Jeedom SAS.
 
+## Télécharger
+
+[**Télécharger le dernier APK**](https://github.com/abarthau/Jeedom-AndroidAuto/releases/latest/download/jeedom-auto.apk) — ou scannez avec le téléphone :
+
+<img src="docs/qr-apk.png" alt="QR code du dernier APK" width="220">
+
 ## Pourquoi pas les designs HTML de Jeedom ?
 
 Android Auto **n'autorise pas l'affichage de pages web** (WebView) dans les applications tierces :
@@ -37,8 +43,8 @@ le nombre d'éléments par écran (souvent 6 sur une grille).
 
 ## Compiler
 
-- **GitHub Actions** : chaque push sur `main` compile l'APK debug (onglet *Actions* › artefact
-  `jeedom-auto-debug`).
+- **GitHub Actions** : chaque push sur `main` compile l'APK debug ; un tag `vX.Y.Z` publie une
+  Release avec l'APK (`git tag v0.2.0 && git push origin v0.2.0`).
 - **Android Studio** (Ladybug ou plus récent) : *File › Open* sur ce dossier, puis *Run*.
 - En ligne de commande avec Gradle 8.11 et JDK 17 : `gradle assembleDebug`.
 
